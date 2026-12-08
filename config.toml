@@ -1,0 +1,18 @@
+[futu]
+host = "127.0.0.1"
+port = 11111
+# Use 90% of Futu's documented per-30s limits so we never sit right on the edge.
+rate_limit_safety = 0.9
+max_retries = 3
+
+[run]
+tickers_file = "tickers.txt"
+output_dir = "output"
+# "qfq" = forward-adjusted for splits/dividends (safe for SMAs). "none" = raw prices.
+autype = "qfq"
+# Calendar days of daily bars fetched per ticker. 430 comfortably covers
+# 250 trading days AND 50 weekly bars (incl. holidays) in ONE request.
+lookback_days = 430
+# False: 50d average volume uses the 50 sessions BEFORE the target day,
+# so today's volume is compared against an average it is not part of.
+include_target_day_in_avg_volume = false

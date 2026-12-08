@@ -1,0 +1,46 @@
+# One US ETF ticker per line. "US." prefix optional. Lines starting with # are ignored.
+# --- SPDR sector funds ---
+#XLK
+#XLF
+#XLE
+#XLV
+#XLY
+#XLP
+#XLI
+#XLB
+#XLU
+#XLRE
+#XLC
+# --- my market segment list ---
+QQQ
+SPY
+MDY
+IWM
+# --- my own sector list ---
+SOXX
+DRAM
+IYZ
+FDN
+IGV
+VIS
+ITA
+IYR
+IYG
+KRE
+IAI
+IAK
+IHF
+IHE
+IHI
+VDC
+VAW
+VPU
+IYT
+# --- other assets ---
+USO     # oil
+IEO
+GLD     # gold
+GDX
+IBIT    # bitcoin
+ETHE
+TLT

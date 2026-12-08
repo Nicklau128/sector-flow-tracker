@@ -1,0 +1,18 @@
+[project]
+name = "sectorscan"
+version = "0.1.0"
+description = "Daily sector/asset ETF snapshot (price, volume, flow, AUM, SMAs) from the Futu OpenAPI"
+requires-python = ">=3.11"
+dependencies = ["futu-api>=10.0", "pandas>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+sectorscan = "sectorscan.cli:main"
+
+[tool.setuptools]
+packages = ["sectorscan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
