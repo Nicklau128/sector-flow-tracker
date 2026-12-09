@@ -15,9 +15,6 @@ class FakeGateway:
     def history_quota(self):
         return (3, 97)
 
-    # def snapshot_aum(self, codes):
-    #     return {"US.XLK": 7.0e10, "US.USO": None}
-
     def daily_bars(self, code, start, end, autype):
         if code == "US.BAD":
             raise RuntimeError("no permission")

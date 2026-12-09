@@ -2,7 +2,6 @@
 
 Request budget per run with N tickers:
     1 x request_trading_days   (limit 30 / 30s)
-    1 x get_market_snapshot    (limit 60 / 30s, up to 400 codes per call -> AUM for ALL tickers)
     N x request_history_kline  (limit 60 / 30s, one ~300-bar page per ticker)
     N x get_capital_flow       (limit 30 / 30s)  <- the bottleneck
 """
@@ -34,7 +33,6 @@ class FutuGateway:
 
         self._limiters = {
             "trading_days": lim(30),
-            # "snapshot": lim(60),
             "kline": lim(60),
             "capital_flow": lim(30),
         }
@@ -105,17 +103,6 @@ class FutuGateway:
         days = pd.to_datetime(data["capital_flow_item_time"]).dt.date
         row = data[days == day]
         return float(row["in_flow"].iloc[0]) if not row.empty else None
-
-    # def snapshot_aum(self, ticker_codes: list[str]) -> dict[str, float | None]:
-    #     """AUM is point-in-time only (no history in the API). One call per 400 codes."""
-    #     out: dict[str, float | None] = {}
-    #     for i in range(0, len(ticker_codes), 400):
-    #         chunk = ticker_codes[i:i + 400]
-    #         (data,) = self._call("snapshot", self._ctx.get_market_snapshot, chunk)
-    #         for _, r in data.iterrows():
-    #             ok = bool(r.get("trust_valid")) and float(r.get("trust_aum") or 0) > 0
-    #             out[r["code"]] = float(r["trust_aum"]) if ok else None
-    #     return out
 
     def history_quota(self) -> tuple[int, int] | None:
         """(used, remaining) historical-kline quota; informational, never fatal."""

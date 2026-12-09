@@ -8,7 +8,7 @@ import pandas as pd
 COLUMNS = [
     "date", "ticker",
     # 1. price
-    "open", "close", "high", "low",
+    "open", "close", "high", "low", "prev_close",
     # 2. volume
     "volume", "avg_volume_50d",
     # 3. flow & turnover

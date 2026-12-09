@@ -39,6 +39,8 @@ def compute_metrics(bars: pd.DataFrame, target: date,
         "low": float(today["low"]), "close": float(today["close"]),
         "volume": float(today["volume"]),
         "turnover_usd": float(today["turnover"]),
+        # Previous session's close from the SAME response -> same adjustment basis as today's close.
+        "prev_close": float(bars["close"].iloc[-2]) if len(bars) >= 2 else np.nan,
     }
 
     vol = bars["volume"] if include_target_in_avg_volume else bars["volume"].iloc[:-1]
